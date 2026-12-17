@@ -14,7 +14,14 @@
     eg. <App/>, <Book/>, <User/>, <Product/>, <ProductList/>
 5. must be closed during rendering
 
+# Usestate
+It is a function of react package that will manage page space.
+State means update on page (HTML) or anything like buttonclick , validation error, variable value change, etc.
+It is a function that automatically executes some code after page load . it also contains dependencies array that will tell how many times UseEffect is executed if its blank tell it executes only once.
 
-#  useState will return two things:
-1. variable, a function
+# UseState will return two things:
+1. A Variable
     The function can be used to update the variable value. It is a function that is available in React and ot takes default value of Variable.
+2. A Function
+
+

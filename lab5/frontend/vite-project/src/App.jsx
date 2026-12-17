@@ -1,18 +1,21 @@
-import {useState} from "react";
-import MyButton from "./MyButton";
-import Home from "./pages/Home";
-import Login from "./pages/Login";
+import React from "react";
+import ProductList from "./components/ProductList";
+import "./index.css";
 
-function App() {
-  const [isLogin, setLogin] = useState(true);
-// if-else by ternary o/p
-  // return isLogin ? <Home/> : <Login/>;
+const App = () => {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <header className="bg-white border-b border-gray-200 px-6 py-4">
+        <h1 className="text-2xl font-bold text-indigo-600" color="blue">
+          My Store
+        </h1>
+      </header>
 
-  // Agar ye hai to wo hoga
-  return isLogin && <Home/>;
+      <main>
+        <ProductList />
+      </main>
+    </div>
+  );
+};
 
-  
-}
-
-
-export default App;
+export default App

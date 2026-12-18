@@ -1,45 +1,23 @@
-import MyButton from "./MyButton";
 import { useState } from "react";
-import Home from "./pages/Home";
-import Login from "./pages/Login";
 
-// const User=()=>{
-//   const data={
-// name:"Ankit jukku",
-// age:20,
-// isAdmin:false,
-// theme:"dark",
-//   };
-//   return (
-//     <>
-//     <h1>Name:{data.name}</h1>
-//     <h2>Age:{data.age}</h2>
-//     </>
-//   );
-// };
+const MyButton = () => {
+  const [count, setCount] = useState(0);
 
-// const Book=(props)=>{
-//   return (
-//     <>
-//       <h1>Book name: {props.name}</h1>
-//       <h2>Price: {props.price}</h2>
-//       <h3>Author: {props.author}</h3>
-//     </>
-//   );
-// };
+  function Add1Click() {
+    setCount(count + 1);
+    console.log("Button clicked:", count);
+  }
+  function Sub1Click() {
+    setCount(count - 1);
+  }
 
-function App() {
-  // const bookData={
-  //   name:"Let us java",
-  //   author:"Yashwant kanitkar",
-  //   price:750,
-  // }
-  const [isLogin, setLogin] = useState(false);
-  return isLogin ? <Home setLogin={setLogin} /> : <Login setLogin={setLogin} />;
-  // if true then load other
-  // return isLogin && <Home/>;
-
-  // if false then load other
-  // return isLogin || <Login/>
-}
-export default App;
+  return (
+    <div>
+      <p>Click on the button</p>
+      <h2>Button Clicked :{count}</h2>
+      <button onClick={Add1Click}>Add 1</button>
+      <button onClick={Sub1Click}>Sub 1</button>
+    </div>
+  );
+};
+export default MyButton;

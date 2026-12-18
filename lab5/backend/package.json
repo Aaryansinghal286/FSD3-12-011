@@ -1,15 +1,16 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "backend journey",
-  "license": "ISC",
-  "author": "Aaryan Singhal",
-  "type": "module",
+  "description": "",
   "main": "index.js",
   "scripts": {
     "start": "node app.js",
-    "dev": "nodemon prg1.js"
+    "dev": "nodemon prg4.js"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
   "devDependencies": {
     "nodemon": "^3.1.14"
   },

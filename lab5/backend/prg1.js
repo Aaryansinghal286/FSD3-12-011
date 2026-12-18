@@ -3,17 +3,17 @@ import express from "express";
 const app = express();
 
 app.get("/", (req, res) => {
-    //res.send("Hello express");
-    //res.send("<h1>Hello Express</h1>");
-    res.send(`
-        <h1>Hello Server</h1>
-        <h2>I am responding from Express</h2>
-        <h3>The code is minimal and easy to return</h3>
+  //   res.send("Hello Express");
+  //   res.send("<h1>Hello Express</h1>");
+  res.send(`
+    <h1>Hello Server</h1>
+    <h2>I am responding from express framework</h2>
+    <h3> The code is minimal and easy to return </h3>
     `);
 });
 
 app.get("/about", (req, res) => {
-    res.send(`<h1>About Page</h1>`);
+  res.send("<h2>About page</h2>");
 });
 
 app.get("/products", (req, res) => {

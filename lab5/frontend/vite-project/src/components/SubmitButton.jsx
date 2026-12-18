@@ -1,16 +1,38 @@
-import { useFormStatus } from "react-dom";
+import express from "express";
+import { products } from "./data.js";
 
-const SubmitButton = () => {
-  const { pending } = useFormStatus();
+const app = express();
 
-  return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="mt-2 w-full rounded-lg bg-blue-600 py-2 font-semibold text-white transition duration-200 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-    >
-      {pending ? "Logging in..." : "Login"}
-    </button>
+//returns name,image, price of all products
+app.get("/api/products", (req, res) => {
+  // let sortedProducts = products.map(({ name, image, price, id }) => ({
+  //   name,
+  //   image,
+  //   price,
+  //   id,
+  // }));
+  let sortedProducts = products.map(
+    ({ description, reviews, ...rest }) => rest,
   );
-};
-export default SubmitButton;
+
+  res.status(200).json({ count: sortedProducts.length, data: sortedProducts });
+});
+
+//get all details of particular product
+app.get("/api/products/:pid", (req, res) => {
+  const { pid } = req.params;
+  const item = products.find((p) => p.id === Number(pid));
+  if (!item) {
+    res.status(200).json({ msg: `Product with id ${pid} not found` });
+  } else {
+    res.status(200).json({ msg: "Product found", data: item });
+  }
+});
+
+app.use((req, res) => {
+  res.status(404).send("<h1> Page Not found");
+});
+
+app.listen(4444, (req, res) => {
+  console.log("prg4 is running at 4444");
+});

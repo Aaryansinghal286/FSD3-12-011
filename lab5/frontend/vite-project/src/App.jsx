@@ -1,21 +1,11 @@
-import React from "react";
-import ProductList from "./components/ProductList";
-import "./index.css";
+// import Login from "./components/Login";
+import Login19 from "./components/Login19";
+// import ProductList from "./components/ProductList";
+// import LoadProductList from "./components/ProductList19";
+// import ProductList19 from "./components/ProductList19";
 
-const App = () => {
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b border-gray-200 px-6 py-4">
-        <h1 className="text-2xl font-bold text-indigo-600" color="blue">
-          My Store
-        </h1>
-      </header>
+function App() {
+  return <Login19 />;
+}
 
-      <main>
-        <ProductList />
-      </main>
-    </div>
-  );
-};
-
-export default App
+export default App;
